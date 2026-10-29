@@ -68,6 +68,7 @@ const MODES = {
   buchen: [
     'postings_create_for_transaction', 'postings_create_for_receipt', 'postings_create_free',
     'postings_unconfirm_for_transaction', 'postings_unconfirm_for_receipt', 'postings_unconfirm_free',
+    'postings_assign_receipt_to_free',
   ],
 };
 const modeIdx = process.argv.indexOf('--mode');
