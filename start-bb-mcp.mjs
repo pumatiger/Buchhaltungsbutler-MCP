@@ -58,10 +58,17 @@ const TOOL_ALLOWLIST = [
   'reports_get_sums_ledger',
   'comments_create',
 ];
-// --mode belegpflege: nur für Henrys Skripte unter auswertung/, nie in betrieb/.mcp.json.
-// Feste Zusatzliste, keine Tool-Namen aus Argumenten.
+// --mode <name>: nur für Henrys Skripte (skripte/), nie für den Vorbuchungs-Agenten.
+// Feste Zusatzlisten, keine Tool-Namen aus Argumenten.
+//   belegpflege: Belege hochladen, löschen (wiederherstellbar) und Umsätzen zuordnen
+//   buchen:      Buchungen anlegen und zurücksetzen, solange sie nicht festgeschrieben sind.
+//                postings_cancel (Storno) bleibt gesperrt.
 const MODES = {
   belegpflege: ['receipts_upload', 'receipts_delete', 'receipts_restore', 'transactions_assign_receipts'],
+  buchen: [
+    'postings_create_for_transaction', 'postings_create_for_receipt', 'postings_create_free',
+    'postings_unconfirm_for_transaction', 'postings_unconfirm_for_receipt', 'postings_unconfirm_free',
+  ],
 };
 const modeIdx = process.argv.indexOf('--mode');
 if (modeIdx !== -1) {
