@@ -60,15 +60,17 @@ const TOOL_ALLOWLIST = [
 ];
 // --mode <name>: nur für Henrys Skripte (skripte/), nie für den Vorbuchungs-Agenten.
 // Feste Zusatzlisten, keine Tool-Namen aus Argumenten.
-//   belegpflege: Belege hochladen, löschen (wiederherstellbar) und Umsätzen zuordnen
-//   buchen:      Buchungen anlegen und zurücksetzen, solange sie nicht festgeschrieben sind.
-//                postings_cancel (Storno) bleibt gesperrt.
+//   belegpflege: Belege hochladen, löschen (wiederherstellbar) und Umsätzen zuordnen,
+//                Kassenumsätze anlegen (Barzahlung, Bargeldabhebung)
+//   buchen:      Buchungen anlegen und zurücksetzen, solange sie nicht festgeschrieben sind,
+//                Kassenumsätze anlegen (Bargeldabhebung). postings_cancel (Storno) bleibt gesperrt.
 const MODES = {
-  belegpflege: ['receipts_upload', 'receipts_delete', 'receipts_restore', 'transactions_assign_receipts'],
+  belegpflege: ['receipts_upload', 'receipts_delete', 'receipts_restore', 'transactions_assign_receipts', 'transactions_create'],
   buchen: [
     'postings_create_for_transaction', 'postings_create_for_receipt', 'postings_create_free',
     'postings_unconfirm_for_transaction', 'postings_unconfirm_for_receipt', 'postings_unconfirm_free',
     'postings_assign_receipt_to_free',
+    'transactions_create',
   ],
 };
 const modeIdx = process.argv.indexOf('--mode');
